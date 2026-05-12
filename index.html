@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GestureMind</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Gesture conversation">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">GestureMind</p>
+            <h1>Gesture-first AI communication</h1>
+          </div>
+          <div class="status-pill" id="cameraStatus">Camera idle</div>
+        </div>
+
+        <div class="conversation-grid">
+          <div class="camera-panel">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="motionCanvas" width="320" height="240" aria-hidden="true"></canvas>
+            <div class="camera-overlay">
+              <div class="zone zone-left" data-zone="left"></div>
+              <div class="zone zone-center" data-zone="center"></div>
+              <div class="zone zone-right" data-zone="right"></div>
+            </div>
+            <button class="primary-action" id="cameraToggle" type="button">Start camera</button>
+          </div>
+
+          <div class="assistant-panel" aria-live="polite">
+            <div class="assistant-avatar" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p class="assistant-label">Interpreted intent</p>
+            <h2 id="intentTitle">Waiting for gesture</h2>
+            <p id="intentText">Your gesture stream becomes a spoken or written response here.</p>
+            <div class="intent-actions">
+              <button id="speakIntent" type="button" title="Speak phrase">Speak</button>
+              <button id="pinIntent" type="button" title="Pin phrase">Pin</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-rail" aria-label="Communication controls">
+        <section class="module">
+          <div class="module-heading">
+            <p>Gesture map</p>
+            <span id="motionScore">0%</span>
+          </div>
+          <div class="gesture-list" id="gestureList"></div>
+        </section>
+
+        <section class="module">
+          <div class="module-heading">
+            <p>Fast phrases</p>
+            <span>AAC</span>
+          </div>
+          <div class="phrase-grid" id="phraseGrid"></div>
+        </section>
+
+        <section class="module transcript-module">
+          <div class="module-heading">
+            <p>Transcript</p>
+            <button id="clearTranscript" type="button" title="Clear transcript">Clear</button>
+          </div>
+          <ol id="transcript"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
